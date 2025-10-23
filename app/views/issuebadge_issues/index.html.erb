@@ -1,0 +1,41 @@
+<div class="contextual">
+  <%= link_to l(:label_settings), issuebadge_settings_path, class: 'icon icon-settings' %>
+  <%= link_to l(:label_badge_templates), issuebadge_badges_path, class: 'icon icon-list' %>
+  <%= link_to l(:label_issue_new_badge), new_issuebadge_issue_path, class: 'icon icon-add' %>
+</div>
+
+<h2><%= l(:label_issued_badges) %></h2>
+
+<% if @issues.any? %>
+  <table class="list issues">
+    <thead>
+      <tr>
+        <th><%= l(:field_badge_name) %></th>
+        <th><%= l(:field_recipient_name) %></th>
+        <th><%= l(:field_recipient_email) %></th>
+        <th><%= l(:field_issued_by) %></th>
+        <th><%= l(:field_issued_on) %></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @issues.each do |issue| %>
+        <tr>
+          <td><%= link_to issue.badge_name, issuebadge_issue_path(issue) %></td>
+          <td><strong><%= issue.recipient_name %></strong></td>
+          <td><%= issue.recipient_email || '-' %></td>
+          <td><%= link_to_user issue.user %></td>
+          <td><%= format_time issue.created_at %></td>
+          <td class="buttons">
+            <%= link_to l(:button_view_certificate), certificate_issuebadge_issue_path(issue), class: 'icon icon-link', target: '_blank' %>
+            <%= link_to l(:button_delete), issuebadge_issue_path(issue), method: :delete, data: { confirm: l(:text_are_you_sure) }, class: 'icon icon-del' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= paginate @issues %>
+<% else %>
+  <p class="nodata"><%= l(:text_no_issued_badges) %></p>
+<% end %>

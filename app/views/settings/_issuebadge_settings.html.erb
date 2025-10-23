@@ -1,0 +1,54 @@
+<div class="box tabular settings">
+  <p>
+    <label><%= l(:label_api_key) %></label>
+    <%= text_field_tag 'settings[api_key]', @settings['api_key'], size: 60, placeholder: l(:placeholder_api_key) %>
+    <%= link_to l(:button_test_connection), '#', id: 'test-connection-btn', class: 'icon icon-check' %>
+  </p>
+
+  <p>
+    <label><%= l(:label_api_url) %></label>
+    <%= text_field_tag 'settings[api_url]', @settings['api_url'], size: 60 %>
+  </p>
+
+  <p class="description">
+    <%= l(:text_api_key_help_html) %>
+  </p>
+</div>
+
+<div id="test-result" style="display: none; margin-top: 10px;"></div>
+
+<%= javascript_tag do %>
+  $(document).ready(function() {
+    $('#test-connection-btn').click(function(e) {
+      e.preventDefault();
+      var apiKey = $('input[name="settings[api_key]"]').val();
+
+      if (!apiKey) {
+        alert('<%= l(:error_api_key_empty) %>');
+        return;
+      }
+
+      var btn = $(this);
+      btn.text('<%= l(:text_testing) %>');
+
+      $.ajax({
+        url: '<%= admin_issuebadge_test_connection_path %>',
+        type: 'POST',
+        data: { api_key: apiKey },
+        success: function(response) {
+          if (response.success) {
+            $('#test-result').html('<div class="flash notice">' + response.message + '</div>').show();
+          } else {
+            $('#test-result').html('<div class="flash error">' + response.message + '</div>').show();
+          }
+        },
+        error: function() {
+          $('#test-result').html('<div class="flash error"><%= l(:error_connection_failed) %></div>').show();
+        },
+        complete: function() {
+          btn.text('<%= l(:button_test_connection) %>');
+        }
+      });
+    });
+  });
+<% end %>

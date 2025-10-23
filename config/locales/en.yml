@@ -1,0 +1,77 @@
+en:
+  # Plugin Labels
+  label_issuebadge_settings: "IssueBadge Settings"
+  label_badge_templates: "Badge Templates"
+  label_issued_badges: "Issued Badges"
+  label_badge_details: "Badge Details"
+  label_issue_new_badge: "Issue New Badge"
+  label_getting_started: "Getting Started"
+  label_select_badge: "Select a badge template"
+  label_settings: "Settings"
+
+  # Field Labels
+  field_api_key: "API Key"
+  field_api_url: "API URL"
+  field_badge_template: "Badge Template"
+  field_badge_name: "Badge Name"
+  field_badge_id: "Badge ID"
+  field_issue_id: "Issue ID"
+  field_recipient_name: "Recipient Name"
+  field_recipient_email: "Recipient Email"
+  field_issued_by: "Issued By"
+  field_issued_on: "Issued On"
+  field_certificate_url: "Certificate URL"
+
+  # Button Labels
+  button_test_connection: "Test Connection"
+  button_sync_badges: "Sync Badges"
+  button_issue_badge: "Issue Badge"
+  button_view_certificate: "View Certificate"
+  button_save: "Save"
+  button_cancel: "Cancel"
+  button_back: "Back"
+  button_delete: "Delete"
+
+  # Flash Messages
+  notice_settings_saved: "Settings saved successfully."
+  notice_settings_invalid: "Failed to save settings. Please check your API credentials."
+  notice_badges_synced: "Badges synchronized successfully. Found %{count} badges."
+  notice_badge_issued: "Badge issued successfully to %{name}."
+  notice_issue_deleted: "Issued badge deleted successfully."
+
+  # Error Messages
+  error_api_key_empty: "API Key cannot be empty."
+  error_api_url_empty: "API URL cannot be empty."
+  error_connection_failed: "Connection test failed: %{error}"
+  error_sync_failed: "Failed to sync badges: %{error}"
+  error_issue_failed: "Failed to issue badge: %{error}"
+  error_certificate_load: "Failed to load certificate."
+  error_unauthorized: "Unauthorized. Please check your API key."
+  error_badge_not_found: "Badge template not found."
+
+  # Help Text
+  text_api_key_help_html: "Enter your IssueBadge API key. You can find this in your <a href=\"https://app.issuebadge.com/account/settings\" target=\"_blank\">IssueBadge account settings</a>."
+  text_api_url_help: "Default: https://app.issuebadge.com/api/v1"
+  text_email_optional: "Optional - if provided, the recipient will receive an email notification"
+  text_connection_success: "Connection successful! API key is valid."
+
+  # Info Messages
+  text_no_badges: "No badge templates found. Click 'Sync Badges' to fetch your templates from IssueBadge."
+  text_no_issued_badges: "No badges have been issued yet."
+  text_are_you_sure: "Are you sure you want to delete this issued badge?"
+
+  # Getting Started Steps
+  text_step_1_html: "Sign up for an account at <a href=\"https://app.issuebadge.com\" target=\"_blank\">IssueBadge.com</a>"
+  text_step_2: "Copy your API key from your IssueBadge account settings"
+  text_step_3: "Paste the API key in the settings form above and save"
+  text_step_4: "Go to Badge Templates and click 'Sync Badges' to fetch your templates"
+  text_step_5: "Start issuing badges to your users!"
+
+  # Permission Errors
+  permission_denied: "You do not have permission to access this page."
+
+  # Menu Items
+  project_module_issuebadge: "IssueBadge"
+  permission_view_issuebadge: "View issued badges"
+  permission_issue_badges: "Issue badges"
+  permission_manage_issuebadge: "Manage IssueBadge settings"

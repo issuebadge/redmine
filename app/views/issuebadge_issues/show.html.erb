@@ -1,0 +1,57 @@
+<div class="contextual">
+  <%= link_to l(:button_back), issuebadge_issues_path, class: 'icon icon-back' %>
+  <%= link_to l(:button_delete), issuebadge_issue_path(@issue), method: :delete, data: { confirm: l(:text_are_you_sure) }, class: 'icon icon-del' %>
+</div>
+
+<h2><%= l(:label_badge_details) %></h2>
+
+<div class="issue details">
+  <div class="subject">
+    <h3><%= @issue.badge_name %></h3>
+  </div>
+
+  <div class="attributes">
+    <div class="attribute">
+      <div class="label"><%= l(:field_recipient_name) %>:</div>
+      <div class="value"><strong><%= @issue.recipient_name %></strong></div>
+    </div>
+
+    <div class="attribute">
+      <div class="label"><%= l(:field_recipient_email) %>:</div>
+      <div class="value"><%= @issue.recipient_email || '-' %></div>
+    </div>
+
+    <div class="attribute">
+      <div class="label"><%= l(:field_badge_id) %>:</div>
+      <div class="value"><code><%= @issue.badge_id %></code></div>
+    </div>
+
+    <div class="attribute">
+      <div class="label"><%= l(:field_issue_id) %>:</div>
+      <div class="value"><code><%= @issue.issue_id %></code></div>
+    </div>
+
+    <div class="attribute">
+      <div class="label"><%= l(:field_issued_by) %>:</div>
+      <div class="value"><%= link_to_user @issue.user %></div>
+    </div>
+
+    <div class="attribute">
+      <div class="label"><%= l(:field_issued_on) %>:</div>
+      <div class="value"><%= format_time @issue.created_at %></div>
+    </div>
+
+    <div class="attribute">
+      <div class="label"><%= l(:field_certificate_url) %>:</div>
+      <div class="value">
+        <%= link_to @issue.public_url, @issue.public_url, target: '_blank', class: 'external' %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="box">
+  <p>
+    <%= link_to l(:button_view_certificate), certificate_issuebadge_issue_path(@issue), class: 'icon icon-link button', target: '_blank' %>
+  </p>
+</div>

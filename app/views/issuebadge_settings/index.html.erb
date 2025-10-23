@@ -1,0 +1,26 @@
+<div class="contextual">
+  <%= link_to l(:label_badge_templates), issuebadge_badges_path, class: 'icon icon-list' %>
+  <%= link_to l(:label_issued_badges), issuebadge_issues_path, class: 'icon icon-list' %>
+  <%= link_to l(:label_issue_new_badge), new_issuebadge_issue_path, class: 'icon icon-add' %>
+</div>
+
+<h2><%= l(:label_issuebadge_settings) %></h2>
+
+<%= form_tag(issuebadge_settings_path, method: :post) do %>
+  <%= render partial: 'settings/issuebadge_settings' %>
+
+  <p>
+    <%= submit_tag l(:button_save), class: 'button' %>
+  </p>
+<% end %>
+
+<div class="box">
+  <h3><%= l(:label_getting_started) %></h3>
+  <ol>
+    <li><%= l(:text_step_1_html) %></li>
+    <li><%= l(:text_step_2) %></li>
+    <li><%= l(:text_step_3) %></li>
+    <li><%= l(:text_step_4) %></li>
+    <li><%= l(:text_step_5) %></li>
+  </ol>
+</div>

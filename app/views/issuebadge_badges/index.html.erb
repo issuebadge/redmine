@@ -1,0 +1,32 @@
+<div class="contextual">
+  <%= link_to l(:label_settings), issuebadge_settings_path, class: 'icon icon-settings' %>
+  <%= link_to l(:button_sync_badges), sync_issuebadge_badges_path, method: :post, class: 'icon icon-reload' %>
+  <%= link_to l(:label_issue_new_badge), new_issuebadge_issue_path, class: 'icon icon-add' %>
+</div>
+
+<h2><%= l(:label_badge_templates) %></h2>
+
+<% if @badges.any? %>
+  <table class="list badges">
+    <thead>
+      <tr>
+        <th><%= l(:field_badge_name) %></th>
+        <th><%= l(:field_badge_id) %></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @badges.each do |badge| %>
+        <tr>
+          <td><strong><%= badge['name'] %></strong></td>
+          <td><code><%= badge['id'] %></code></td>
+          <td class="buttons">
+            <%= link_to l(:button_issue_badge), new_issuebadge_issue_path(badge_id: badge['id'], badge_name: badge['name']), class: 'icon icon-add' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="nodata"><%= l(:text_no_badges) %></p>
+<% end %>

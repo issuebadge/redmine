@@ -1,0 +1,47 @@
+<h2><%= l(:label_issue_new_badge) %></h2>
+
+<%= form_for @issue, url: issuebadge_issues_path do |f| %>
+  <%= render_error_messages(@issue) %>
+
+  <div class="box tabular">
+    <p>
+      <%= label_tag :badge_id, l(:field_badge_template) %>
+      <%= select_tag 'issuebadge_issue[badge_id]',
+          options_for_select(@badges.map { |b| [b['name'], b['id']] }, params[:badge_id]),
+          include_blank: l(:label_select_badge),
+          required: true,
+          id: 'badge_select' %>
+      <%= hidden_field_tag 'issuebadge_issue[badge_name]', params[:badge_name], id: 'badge_name' %>
+    </p>
+
+    <p>
+      <%= label_tag :recipient_name, l(:field_recipient_name) %>
+      <%= text_field_tag 'issuebadge_issue[recipient_name]', '', required: true, size: 60 %>
+    </p>
+
+    <p>
+      <%= label_tag :recipient_email, l(:field_recipient_email) %>
+      <%= email_field_tag 'issuebadge_issue[recipient_email]', '', size: 60 %>
+      <em class="info"><%= l(:text_email_optional) %></em>
+    </p>
+  </div>
+
+  <p>
+    <%= submit_tag l(:button_issue_badge), class: 'button' %>
+    <%= link_to l(:button_cancel), issuebadge_badges_path %>
+  </p>
+<% end %>
+
+<%= javascript_tag do %>
+  $(document).ready(function() {
+    $('#badge_select').change(function() {
+      var selectedText = $(this).find('option:selected').text();
+      $('#badge_name').val(selectedText);
+    });
+
+    // Set initial value if pre-selected
+    <% if params[:badge_name].present? %>
+      $('#badge_name').val('<%= j params[:badge_name] %>');
+    <% end %>
+  });
+<% end %>
